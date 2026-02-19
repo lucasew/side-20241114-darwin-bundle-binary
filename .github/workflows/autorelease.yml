@@ -1,0 +1,42 @@
+name: Autorelease
+
+on:
+  push:
+
+permissions:
+  contents: write
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install mise
+        uses: jdx/mise-action@v2
+
+      - name: Install dependencies
+        run: mise run install
+
+      - name: Run Codegen
+        run: mise run codegen
+
+      - name: Check for changes
+        run: |
+          git config --global user.name 'github-actions'
+          git config --global user.email 'github-actions@github.com'
+          if [[ -n $(git status -s) ]]; then
+            git add .
+            git commit -m "chore: update generated code"
+            git push origin HEAD:${{ github.ref }}
+          fi
+
+      - name: Run CI
+        run: mise run ci
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create ${{ github.ref_name }} --generate-notes bundle.o

@@ -1,0 +1,13 @@
+[tools]
+stylua = "0.20.0"
+lua = "5.4.6"
+
+[tasks]
+"install" = "sh install_dependencies.sh && sh compile_darwin.sh && luarocks install luacheck"
+"lint:luacheck" = "luacheck ."
+"fmt:stylua" = "stylua ."
+"lint" = { depends = ["lint:*"] }
+"fmt" = { depends = ["fmt:*"] }
+"test" = "sh build.sh"
+"codegen" = "echo 'No codegen'"
+"ci" = { depends = ["lint", "test"] }

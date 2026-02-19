@@ -1,4 +1,3 @@
-
 ---@class HtmlContent
 ---@field  exist_error boolean
 ---@field error_message boolean
@@ -6,7 +5,6 @@
 
 ---@class Cadango
 ---@field Render_text fun(text:string):HtmlContent
-
 
 ---@type Cadango
 private_darwin_candango = private_darwin_candango
@@ -54,7 +52,6 @@ PRIVATE_DARWIN_TYPES = PRIVATE_DARWIN_TYPES
 ---@field temp_shared_lib_dir string | nil
 ---@field shared_lib_embed_mode DarwinGlobalMode | nil
 
-
 ---@class Darwin
 ---@field add_lua_code fun(code:string)
 ---@field add_lua_file fun(filename:string)
@@ -85,7 +82,6 @@ darwin = darwin
 ---@class DtwLocker
 ---@field lock fun(element:string):boolean
 ---@field unlock fun(element:string):DtwLocker
-
 
 ---@class DtwRandonizer
 ---@field set_seed fun(seed:number):DtwRandonizer
@@ -135,7 +131,6 @@ darwin = darwin
 ---@field dump_to_json_string fun(props:DtwTreeProps | nil):string
 ---@field dump_to_json_file fun(file:string,props:DtwTreeProps | nil):DtwTree
 
-
 ---@class DtwPath
 ---@field path_changed fun():boolean
 ---@field add_start_dir fun(start_dir:string):DtwPath
@@ -161,8 +156,6 @@ darwin = darwin
 ---@field remove_dir_at fun(point:string):DtwPath
 ---@field unpack fun():string[],number
 
-
-
 ---@class DtwHasher
 ---@field digest fun(value:string | number | boolean | string ):DtwHasher
 ---@field digest_file fun(source:string):DtwHasher
@@ -178,7 +171,6 @@ darwin = darwin
 ---@field get_source fun():string
 ---@field get_dest fun():string
 ---@field set_dest fun():string
-
 
 ---@class DtwTransaction
 ---@field write fun(src :string , value:string | number | boolean | string | DtwResource ):DtwTransaction
@@ -197,26 +189,21 @@ darwin = darwin
 ---@field get_action fun(index:number):DtwActionTransaction
 ---@field commit fun():DtwTransaction
 
-
 ---@class DtwSchema
 ---@field add_primary_keys fun(values:string | string[])
 ---@field sub_schema fun(values:string | string[]):DtwSchema
 ---@field set_value_name fun(name:string):DtwSchema
 ---@field set_index_name fun(name:string):DtwSchema
 
-
 ---@class DtwDatabaseSchema
 ---@field sub_schema fun(values:string | string[]):DtwSchema
 ---@field set_value_name fun(name:string):DtwSchema
 ---@field set_index_name fun(name:string):DtwSchema
 
-
 ---@class DtwResourceListaage
 ---@field resources DtwResource[] | nil
 ---@field size number | nil
 ---@field error string | nil
-
-
 
 ---@class DtwResource
 ---@field schema_new_insertion fun():DtwResource
@@ -275,7 +262,6 @@ darwin = darwin
 ---@field try_sub_resource_random fun(name:string):boolean,string | DtwResource
 ---@field try_schema_list fun():DtwResourceListaage
 ---@field get_transaction fun():DtwTransaction
-
 
 ---@class DtwModule
 ---@field copy_any_overwriting fun(src:string,dest:string):boolean returns true if the operation were ok otherwise false
@@ -401,4 +387,3 @@ dtw = dtw
 ---@field shared_libs_were_embed boolean
 ---@type PrivateDarwin
 private_darwin = private_darwin
-
